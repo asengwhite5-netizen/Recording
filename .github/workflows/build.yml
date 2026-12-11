@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip source
         run: unzip -q "$(ls *.zip | head -1)" -d src
+      - name: Fix compile error
+        run: sed -i 's/if (!STBImageWrite.stbi_write_jpg_to_func(\(.*\))) {/if (STBImageWrite.stbi_write_jpg_to_func(\1) == 0) {/' src/povrecorder/src/main/java/dev/povrecorder/Recorder.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
